@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import filedialog, messagebox, simpledialog
+from tkinter import filedialog, messagebox
 
 
 class Notepad:
@@ -159,7 +159,6 @@ class SearchDialog(tk.Toplevel):
         keyword = self._keyword()
         if not keyword:
             return
-        flags = [] if not self.ignore_case.get() else ["-nocase"]
         pos = self.text.search(keyword, self._last_pos, stopindex=tk.END, nocase=self.ignore_case.get())
         if not pos:
             # wrap around
